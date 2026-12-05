@@ -1,0 +1,135 @@
+from django.urls import path
+
+from .views import (
+    ProductListView,
+    ProductDetailView,
+    CategoryListView,
+    ColorListView,
+    ProductStatusListView,
+    WishlistView,
+    WishlistDeleteView,
+    ReviewListCreateView,
+    ReviewDetailView,
+    ContactMessageCreateView,
+    ServiceListView,
+    ProjectListView,
+    ProjectDetailView,
+    AboutSectionListView,
+    CatalogListView,
+    SiteSettingsView,
+    SocialMediaListView,
+    RegisterView,
+    SiteSearchView,
+)
+
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+urlpatterns = [
+    path(
+        'products/',
+        ProductListView.as_view(),
+        name='product-list'
+    ),
+    path(
+        'products/<int:pk>/',
+        ProductDetailView.as_view(),
+        name='product-detail'
+    ),
+    path(
+        'categories/',
+        CategoryListView.as_view(),
+        name='category-list'
+    ),
+    path(
+        'colors/',
+        ColorListView.as_view(),
+        name='color-list'
+    ),
+    path(
+        'product-statuses/',
+        ProductStatusListView.as_view(),
+        name='product-status-list'
+    ),
+    path('wishlist/', WishlistView.as_view(), name='wishlist'),
+    path(
+        'wishlist/<int:product_id>/',
+        WishlistDeleteView.as_view(),
+        name='wishlist-delete'
+    ),
+    path(
+        'reviews/',
+        ReviewListCreateView.as_view(),
+        name='review-list-create'
+    ),
+    path(
+        'reviews/<int:pk>/',
+        ReviewDetailView.as_view(),
+        name='review-detail'
+    ),
+    path(
+        'auth/register/',
+        RegisterView.as_view(),
+        name='register'
+    ),
+
+    path(
+        'auth/login/',
+        TokenObtainPairView.as_view(),
+        name='login'
+    ),
+    path(
+        'auth/token/refresh/',
+        TokenRefreshView.as_view(),
+        name='token-refresh'
+    ),
+    path(
+        'contact/',
+        ContactMessageCreateView.as_view(),
+        name='contact-create'
+    ),
+    path(
+        'services/',
+        ServiceListView.as_view(),
+        name='service-list'
+    ),
+    path(
+        'projects/',
+        ProjectListView.as_view(),
+        name='project-list'
+    ),
+
+    path(
+        'projects/<int:pk>/',
+        ProjectDetailView.as_view(),
+        name='project-detail'
+    ),
+    path(
+        'about/',
+        AboutSectionListView.as_view(),
+        name='about-list'
+    ),
+    path(
+        'catalog/',
+        CatalogListView.as_view(),
+        name='catalog-list'
+    ),
+    path(
+        'site-settings/',
+        SiteSettingsView.as_view(),
+        name='site-settings'
+    ),
+
+    path(
+        'social-media/',
+        SocialMediaListView.as_view(),
+        name='social-media-list'
+    ),
+    path(
+        "search/",
+        SiteSearchView.as_view(),
+        name="site-search",
+    ),
+]
