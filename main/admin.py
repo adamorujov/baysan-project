@@ -381,6 +381,6 @@ class CustomUserAdmin(UserAdmin):
     )
 
 
-admin.site.site_header = "BAYSAN MMC Administration"
-admin.site.site_title = "BAYSAN Admin"
-admin.site.index_title = "İdarəetmə paneli"
+admin.site.site_header = 'BAYSAN MMC – İdarəetmə paneli'
+admin.site.site_title = 'BAYSAN MMC Admin'
+admin.site.index_title = 'Saytın idarə edilməsi'
